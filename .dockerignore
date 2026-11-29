@@ -1,0 +1,15 @@
+target/
+.git/
+.github/
+.idea/
+.vscode/
+*.iml
+node_modules/
+data/
+docs/
+scripts/
+pruebas/
+config/db.properties
+CREDENCIALES.md
+.env
+*.md

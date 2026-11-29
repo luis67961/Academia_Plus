@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: academia-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-academia123}
+      MYSQL_DATABASE: plustwenty
+      TZ: America/Lima
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${DB_PASSWORD:-academia123}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  app:
+    build: .
+    image: ${DOCKERHUB_USER:-academia}/academia-plus:latest
+    container_name: academia-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      DB_URL: jdbc:mysql://db:3306/plustwenty?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima&characterEncoding=UTF-8
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-academia123}
+      DEMO_RESET_ENABLED: "false"
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:
