@@ -1,15 +1,19 @@
 # Copia este archivo a  config/db.properties  y completa tus datos.
 # config/db.properties está en .gitignore: NUNCA se sube al repositorio.
 
-# --- Desarrollo local (MySQL en tu PC) ---
-# Normalmente solo necesitas la contraseña de tu MySQL local (usuario root):
-DB_PASSWORD=tu_password_local_de_mysql
-# Si tu URL o usuario difieren del valor por defecto, descomenta y ajusta:
-# DB_URL=jdbc:mysql://localhost:3306/plustwenty4?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima&characterEncoding=UTF-8
-# DB_USER=root
+# --- Desarrollo local (PostgreSQL en tu PC o en Docker: `docker compose up db`) ---
+# Con el docker-compose del proyecto basta con esto:
+DB_URL=jdbc:postgresql://localhost:5432/plustwenty
+DB_USER=postgres
+DB_PASSWORD=academia123
 
-# --- Producción (Aiven) ---
+# --- Producción / equipo (Supabase) ---
+# Usa el SESSION POOLER (IPv4, puerto 5432). La conexión directa db.<ref>.supabase.co es solo
+# IPv6 y falla desde Render y desde muchas redes. Copia el host exacto desde el botón
+# "Connect" del panel de Supabase (el número aws-0/aws-1 cambia según la región).
+# El usuario del pooler es  postgres.<REF_DEL_PROYECTO>  (no solo "postgres").
 # En Render NO se usa este archivo: se definen como variables de entorno del servicio.
-# DB_URL=jdbc:mysql://TU_HOST.aivencloud.com:PUERTO/plustwenty?sslMode=REQUIRE
-# DB_USER=avnadmin
-# DB_PASSWORD=TU_PASSWORD_DE_AIVEN
+# Proyecto del equipo (región ca-central-1):
+# DB_URL=jdbc:postgresql://aws-0-ca-central-1.pooler.supabase.com:5432/postgres?sslmode=require
+# DB_USER=postgres.rfrcitgsxwgxlbjkccvi
+# DB_PASSWORD=TU_PASSWORD_DE_SUPABASE

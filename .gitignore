@@ -5,7 +5,7 @@ target/
 .DS_Store
 node_modules/
 
-# Base local H2 (el SPA usa MySQL/Aiven)
+# Base local H2 (el SPA usa PostgreSQL/Supabase)
 data/
 
 # Credenciales locales de BD. Nunca subir. Ver config/db.properties.example

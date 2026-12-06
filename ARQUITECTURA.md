@@ -11,7 +11,7 @@ administrador **verifica**. Incluye notificaciones, auditoría y un portal separ
 | Capa | Tecnología |
 |------|-----------|
 | Backend | **Java 17** + **Spring Boot 3.3.5** (Spring MVC, Spring Data JPA, Spring Security Crypto) |
-| Base de datos | **MySQL** (en la nube con **Aiven**); Hibernate con `ddl-auto=update` |
+| Base de datos | **PostgreSQL** (en la nube con **Supabase**); Hibernate con `ddl-auto=update` |
 | Frontend | **SPA** (Single Page Application) en HTML + **JavaScript** nativo; **Tailwind CSS**, **SweetAlert2**, **Font Awesome** |
 | Build / Deploy | **Maven** (`mvnw`) + **Docker** → desplegado en **Render** |
 
@@ -36,7 +36,7 @@ flowchart LR
         G["Repositories (Spring Data JPA)"]
     end
 
-    H[("MySQL / Aiven")]
+    H[("PostgreSQL / Supabase")]
 
     A -- "POST /api/auth/login" --> E
     B -- "fetch /api/..." --> E
@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 **Flujo en una frase:** el navegador (SPA) pide datos y ejecuta acciones por `/api/**`; los
-**controllers** validan y delegan en los **services**, que usan los **repositories** para leer/escribir en **MySQL**.
+**controllers** validan y delegan en los **services**, que usan los **repositories** para leer/escribir en **PostgreSQL**.
 
 ---
 
@@ -118,7 +118,7 @@ Ejemplo (aprobar un pago):
 
 ```
 PagoController.aprobar()  →  PagoRevisionService.aprobar()  →  PagoRepository / NotificacionRepository / ...
-   (verifica admin)            (todo en 1 transacción)            (guarda en MySQL)
+   (verifica admin)            (todo en 1 transacción)            (guarda en PostgreSQL)
 ```
 
 ---
@@ -147,7 +147,7 @@ PagoController.aprobar()  →  PagoRevisionService.aprobar()  →  PagoRepositor
 
 ## 7. Base de datos
 
-- **MySQL** gestionada en **Aiven** (nube). Conexión por SSL.
+- **PostgreSQL** gestionado en **Supabase** (nube), vía Session pooler (IPv4). Conexión por SSL.
 - JPA/Hibernate crea/actualiza las tablas (`ddl-auto=update`).
 - **Índices** para rendimiento (evitan recorrer toda la tabla):
   - `notificacion(user_id)` y `(user_id, leida)`
@@ -160,13 +160,13 @@ PagoController.aprobar()  →  PagoRevisionService.aprobar()  →  PagoRepositor
 ## 8. Cómo ejecutarlo
 
 ### Local
-1. Copia `config/db.properties.example` a `config/db.properties` y pon tu contraseña de MySQL (ese archivo está ignorado por git).
+1. Copia `config/db.properties.example` a `config/db.properties` y completa tus datos de PostgreSQL (ese archivo está ignorado por git).
 2. `./mvnw spring-boot:run`
 3. Abre `http://localhost:8084/` → login con `admin` / `admin123`.
 
 ### Despliegue (Render)
 1. Servicio web por **Docker** conectado al repositorio.
-2. Variables de entorno: `DB_URL`, `DB_USER`, `DB_PASSWORD` (Aiven) y `DEMO_RESET_ENABLED=false`.
+2. Variables de entorno: `DB_URL`, `DB_USER`, `DB_PASSWORD` (Supabase) y `DEMO_RESET_ENABLED=false`.
 3. Render construye el `Dockerfile` (Maven + Java 17) y expone el puerto que inyecta en `PORT`.
 
 ---

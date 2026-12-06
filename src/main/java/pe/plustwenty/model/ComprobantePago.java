@@ -14,7 +14,7 @@ public class ComprobantePago {
     @Column(name = "pago_id", length = 64)
     public String pagoId;
 
-    @Column(columnDefinition = "LONGTEXT")
+    @Column(columnDefinition = "TEXT")
     public String contenido;
 
     public ComprobantePago() {
