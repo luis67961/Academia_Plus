@@ -1,20 +1,22 @@
 services:
   db:
-    image: mysql:8.0
+    image: postgres:16
     container_name: academia-db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-academia123}
-      MYSQL_DATABASE: plustwenty
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-academia123}
+      POSTGRES_DB: plustwenty
       TZ: America/Lima
+    ports:
+      - "5432:5432"
     volumes:
-      - mysql_data:/var/lib/mysql
+      - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${DB_PASSWORD:-academia123}"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d plustwenty"]
       interval: 10s
       timeout: 5s
       retries: 10
-      start_period: 30s
+      start_period: 15s
 
   app:
     build: .
@@ -26,12 +28,12 @@ services:
         condition: service_healthy
     environment:
       PORT: 8080
-      DB_URL: jdbc:mysql://db:3306/plustwenty?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima&characterEncoding=UTF-8
-      DB_USER: root
+      DB_URL: jdbc:postgresql://db:5432/plustwenty
+      DB_USER: postgres
       DB_PASSWORD: ${DB_PASSWORD:-academia123}
       DEMO_RESET_ENABLED: "false"
     ports:
       - "8080:8080"
 
 volumes:
-  mysql_data:
+  pg_data:

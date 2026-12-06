@@ -1,7 +1,7 @@
 /* =====================================================================
    PLUSTWENTY · app.js
    Núcleo compartido del sistema:
-   - Acceso a datos mediante la API REST de Spring Boot (MySQL) con caché en memoria
+   - Acceso a datos mediante la API REST de Spring Boot (PostgreSQL) con caché en memoria
    - Autenticación con sesión del servidor y control de roles
    - Reglas financieras (saldo = exigible - (abonos aprobados + descuentos))
    - Auditoría y notificaciones
@@ -105,7 +105,7 @@
   };
 
   /* ------------------------------------------------------------------
-     Acceso a datos: API REST (Spring Boot + MySQL) con caché en memoria
+     Acceso a datos: API REST (Spring Boot + PostgreSQL) con caché en memoria
      ------------------------------------------------------------------ */
   class ApiError extends Error {
     constructor(message, status) { super(message); this.name = 'ApiError'; this.status = status || 0; }
