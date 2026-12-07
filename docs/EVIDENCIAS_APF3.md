@@ -43,7 +43,7 @@ Se obtiene con: `.\scripts\listado-incidencias.ps1` (tabla en pantalla y archivo
 | Trabajo | Qué hace |
 |---|---|
 | Compilar y probar (Java 17 + Maven) | `mvn verify`: compila, ejecuta todas las pruebas JUnit y empaqueta el JAR |
-| Pruebas de reglas del frontend | `node --test pruebas/*.test.js src/test/js/*.cjs`: mora (1 % diario, tope 20 %), orden de pago e inicio de sesión |
+| Pruebas de reglas del frontend | `node --test pruebas/*.test.mjs src/test/js/*.mjs`: mora (1 % diario, tope 20 %), orden de pago e inicio de sesión |
 
 **Para que "con el pipeline en rojo no se fusione nada":**
 GitHub → Settings → Branches → *Add branch protection rule* para `develop` y `main`:
@@ -90,10 +90,10 @@ Mínimo pedido: **1 prueba por operación del CRUD + 2 de la funcionalidad difer
 node --test (Get-ChildItem pruebas\*.test.js, src\test\js\*.cjs).FullName   # pruebas del frontend (Node 20 o superior)
 ```
 
-En Linux/macOS/Git Bash: `node --test pruebas/*.test.js src/test/js/*.cjs`.
+En Linux/macOS/Git Bash: `node --test pruebas/*.test.mjs src/test/js/*.mjs`.
 
 Todas verifican resultados concretos (estado, montos, códigos de error, que **no** se guarde nada cuando debe rechazarse); ninguna es un `assert true`.
-Las pruebas del frontend buscan `js/app.js` en `src/main/resources/static/PLUSTWENTY/js/` (o en la ruta de la variable `APP_JS`).
+Las pruebas del frontend cargan los modulos compartidos de `js/core/, js/services/, js/ui/, js/utils/ y js/export/` mediante módulos ES importados directamente; no dependen de los antiguos archivos monoliticos.
 
 ---
 

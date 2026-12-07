@@ -2,7 +2,6 @@ package pe.plustwenty.web;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.servlet.http.HttpServletRequest;
-import java.util.List;
 import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -37,12 +36,6 @@ public class DataController {
     @PostMapping("/data/{col}")
     public Object insertar(@PathVariable String col, @RequestBody JsonNode body, HttpServletRequest request) {
         return data.insertar(col, body, yo(request));
-    }
-
-    @PostMapping("/data/{col}/batch")
-    public List<Object> insertarVarios(@PathVariable String col, @RequestBody JsonNode body,
-                                       HttpServletRequest request) {
-        return data.insertarVarios(col, body, yo(request));
     }
 
     @PatchMapping("/data/{col}/{id}")

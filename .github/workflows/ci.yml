@@ -1,8 +1,7 @@
 name: CI
 
-# Integración continua: se ejecuta en cada push a develop/main y en cada solicitud pull.
-# Si algún paso falla, la ejecución queda en rojo y esa rama NO se debe fusionar
-# (ver "Proteger la rama" en docs/EVIDENCIAS_APF3.md).
+# Integración continua: se ejecuta en cada push a develop/main
+# y en cada Pull Request hacia develop/main.
 on:
   push:
     branches: [develop, main]
@@ -17,6 +16,7 @@ jobs:
   pruebas-java:
     name: Compilar y probar (Java 17 + Maven)
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -26,7 +26,7 @@ jobs:
           java-version: '17'
           cache: maven
 
-      # compila, ejecuta las pruebas JUnit y empaqueta el JAR
+      # Compila, ejecuta las pruebas JUnit y empaqueta el JAR.
       - name: mvn verify
         run: mvn -B -ntp verify
 
@@ -41,6 +41,7 @@ jobs:
   pruebas-reglas-frontend:
     name: Pruebas de reglas del frontend (mora, orden de pago y login)
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -48,7 +49,6 @@ jobs:
         with:
           node-version: '22'
 
-      # La regla de mora (1 % diario, tope 20 %) y el orden de pago viven en js/app.js;
-      # src/test/js contiene la prueba del inicio de sesión.
+      # El frontend modular utiliza ES Modules y pruebas .mjs.
       - name: node --test
-        run: node --test test/*.test.js src/test/js/*.cjs
+        run: node --test pruebas/*.test.mjs src/test/js/*.mjs

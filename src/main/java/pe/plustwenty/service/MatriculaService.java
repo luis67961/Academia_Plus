@@ -99,7 +99,7 @@ public class MatriculaService {
         return m;
     }
 
-    /** Equivale a finance.generarObligaciones del frontend: cargo de matrícula + N pensiones mensuales (día 15). */
+    /** Genera en el servidor el cargo de matricula y las pensiones mensuales. */
     private List<Pension> generarCronograma(Matricula m, Ciclo ciclo, BigDecimal montoMatricula) {
         List<Pension> out = new ArrayList<>();
         LocalDate inicio = LocalDate.parse(ciclo.fechaInicio);
