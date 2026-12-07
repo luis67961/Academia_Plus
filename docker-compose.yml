@@ -4,7 +4,7 @@ services:
     container_name: academia-db
     restart: unless-stopped
     environment:
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-academia123}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-academia_segura_2026}
       POSTGRES_DB: plustwenty
       TZ: America/Lima
     ports:
@@ -20,17 +20,19 @@ services:
 
   app:
     build: .
-    image: ${DOCKERHUB_USER:-academia}/academia-plus:latest
+    image: ${DOCKERHUB_USER:-luis67961}/academia-plus:${IMAGE_TAG:-v2.0.0}
     container_name: academia-app
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
+    env_file:
+      - .env
     environment:
       PORT: 8080
       DB_URL: jdbc:postgresql://db:5432/plustwenty
       DB_USER: postgres
-      DB_PASSWORD: ${DB_PASSWORD:-academia123}
+      DB_PASSWORD: ${DB_PASSWORD:-academia_segura_2026}
       DEMO_RESET_ENABLED: "false"
     ports:
       - "8080:8080"
