@@ -51,4 +51,4 @@ jobs:
 
       # El frontend modular utiliza ES Modules y pruebas .mjs.
       - name: node --test
-        run: node --test pruebas/*.test.mjs src/test/js/*.mjs
+        run: node --test tests/*.test.mjs src/test/js/*.mjs
