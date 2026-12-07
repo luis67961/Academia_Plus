@@ -7,6 +7,12 @@ node_modules/
 
 # Datos locales o temporales
 /data/
+.env
+.env.*
+!.env.example
+backup_*.sql
+# Base local H2 (el SPA usa PostgreSQL/Supabase)
+data/
 
 # Credenciales locales de BD. Nunca subir. Ver config/db.properties.example
 config/db.properties
