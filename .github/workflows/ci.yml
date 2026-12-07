@@ -1,5 +1,7 @@
 name: CI
 
+# Integración continua: se ejecuta en cada push a develop/main
+# y en cada Pull Request hacia develop/main.
 on:
   push:
     branches: [develop, main]
@@ -14,6 +16,7 @@ jobs:
   pruebas-java:
     name: Compilar y probar (Java 17 + Maven)
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -23,6 +26,7 @@ jobs:
           java-version: '17'
           cache: maven
 
+      # Compila, ejecuta las pruebas JUnit y empaqueta el JAR.
       - name: mvn verify
         run: mvn -B -ntp verify
 
@@ -37,6 +41,7 @@ jobs:
   pruebas-reglas-frontend:
     name: Pruebas de reglas del frontend (mora, orden de pago y login)
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -44,5 +49,6 @@ jobs:
         with:
           node-version: '22'
 
+      # El frontend modular utiliza ES Modules y pruebas .mjs.
       - name: node --test
         run: node --test pruebas/*.test.mjs src/test/js/*.mjs
