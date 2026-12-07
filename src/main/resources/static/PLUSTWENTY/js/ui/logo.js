@@ -1,0 +1,1 @@
+export const LOGO_SVG = (size = 40) => `<img src="images/logo.png" alt="Plus Twenty · Academia Preuniversitaria" style="height:${size}px;width:auto;display:block;border-radius:${Math.max(4, Math.round(size * 0.08))}px" />`;

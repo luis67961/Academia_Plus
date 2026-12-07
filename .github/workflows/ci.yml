@@ -1,8 +1,5 @@
 name: CI
 
-# Integración continua: se ejecuta en cada push a develop/main y en cada solicitud pull.
-# Si algún paso falla, la ejecución queda en rojo y esa rama NO se debe fusionar
-# (ver "Proteger la rama" en docs/EVIDENCIAS_APF3.md).
 on:
   push:
     branches: [develop, main]
@@ -26,7 +23,6 @@ jobs:
           java-version: '17'
           cache: maven
 
-      # compila, ejecuta las pruebas JUnit y empaqueta el JAR
       - name: mvn verify
         run: mvn -B -ntp verify
 
@@ -48,7 +44,5 @@ jobs:
         with:
           node-version: '22'
 
-      # La regla de mora (1 % diario, tope 20 %) y el orden de pago viven en js/app.js;
-      # src/test/js contiene la prueba del inicio de sesión.
       - name: node --test
-        run: node --test pruebas/*.test.js src/test/js/*.cjs
+        run: node --test pruebas/*.test.mjs src/test/js/*.mjs

@@ -1,8 +1,5 @@
 name: CD
 
-# Entrega continua: se despliega SOLO al etiquetar una versión (git tag vX.Y.Z).
-# También se puede lanzar a mano indicando una etiqueta anterior: es la VUELTA ATRÁS
-# (ver docs/EVIDENCIAS_APF3.md, sección "Procedimiento de vuelta atrás").
 on:
   push:
     tags: ['v*']
@@ -13,7 +10,7 @@ on:
         required: true
 
 permissions:
-  contents: write   # crear el Release de la versión
+  contents: write
 
 concurrency:
   group: despliegue
@@ -23,7 +20,7 @@ env:
   VERSION: ${{ github.event.inputs.version || github.ref_name }}
 
 jobs:
-  build:   # solo se despliega si las pruebas pasan (en una vuelta atrás manual no se repiten)
+  build:
     name: Pruebas de la versión
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -43,18 +40,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test pruebas/*.test.js src/test/js/*.cjs
+      - run: node --test pruebas/*.test.mjs src/test/js/*.mjs
 
   deploy:
     name: Desplegar a producción
     needs: build
-    # corre si las pruebas pasaron, o si se lanzó a mano (vuelta atrás: el build se omite)
     if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
     runs-on: ubuntu-latest
     environment: produccion
     steps:
-      # Se usa el código actual (tiene scripts/deploy.sh aunque la etiqueta sea antigua);
-      # el script resuelve el commit exacto de la etiqueta con git rev-parse.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -65,7 +59,6 @@ jobs:
           APP_URL: ${{ vars.APP_URL }}
         run: bash ./scripts/deploy.sh "$VERSION"
 
-      # Bitácora: queda visible en la pestaña Actions > ejecución > Summary
       - name: Registrar en la bitácora de despliegues
         if: success()
         run: |

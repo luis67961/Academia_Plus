@@ -33,10 +33,10 @@
   <link rel="stylesheet" href="css/styles.css?v=mora20">
 </head>
 <body class="bg-[#F3F6FB] min-h-screen">
-  <!-- Overlay móvil para sidebar -->
+
   <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
-  <!-- Sidebar Lateral -->
+
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-brand">
       <span data-logo="40"></span>
@@ -106,9 +106,9 @@
     </div>
   </aside>
 
-  <!-- Contenedor Principal -->
+
   <div class="app-main">
-    <!-- Topbar Superior -->
+
     <header class="topbar">
       <button type="button" class="top-btn lg:hidden" data-sidebar-toggle aria-label="Abrir menú">
         <i class="fa-solid fa-bars"></i>
@@ -140,13 +140,12 @@
       </div>
     </header>
 
-    <!-- Contenido Dinámico de las Vistas SPA -->
+
     <main id="view-root" class="view-root" role="region" aria-live="polite">
-      <!-- Inyectado por admin.js -->
+
     </main>
   </div>
 
-  <script src="js/app.js?v=mora20"></script>
-  <script src="js/admin.js?v=mora20"></script>
+  <script type="module" src="js/pages/admin.js?v=modules2"></script>
 </body>
 </html>
